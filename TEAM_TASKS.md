@@ -81,11 +81,9 @@ The extension's core functionality is complete across all four phases:
 ### 5. Chrome Web Store Submission
 
 #### Current Status
-
 - ✅ Core extension files are ready
 - ✅ Documentation structure set up (docs/ folder created)
 - ⏳ Asset preparation in progress
-- ⚠️ Missing: PNG icons and promotional images
 - ⚠️ Pending: GitHub Pages setup
 
 #### Prerequisites Checklist
@@ -102,7 +100,6 @@ The extension's core functionality is complete across all four phases:
      - Online tools:
        - [SVG Converter](https://svgconverter.com)
        - [Cloud Convert](https://cloudconvert.com/svg-to-png)
-       - [Convertio](https://convertio.co/svg-png)
      - Local tool:
        ```bash
        sudo apt install inkscape
@@ -129,7 +126,6 @@ The extension's core functionality is complete across all four phases:
         - "Understand Your Digital Footprint"
         - Key features list
    
-   c. Marquee (1400x560 pixels)
       - Content suggestions:
         - Panoramic view of all features
         - Left to right: Visualization → Dashboard → Controls
