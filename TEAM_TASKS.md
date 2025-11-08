@@ -20,7 +20,7 @@ The extension's core functionality is complete across all four phases:
 
 ### 2. Asset Preparation
 
-- [ ] Convert SVG icons to PNG format:
+- [x] Convert SVG icons to PNG format:
   - Convert `/images/icon48.svg` to `icon48.png` (48x48 pixels)
   - Convert `/images/icon128.svg` to `icon128.png` (128x128 pixels)
     - Tools to use:
@@ -34,7 +34,7 @@ The extension's core functionality is complete across all four phases:
       sudo apt install inkscape
       inkscape -w 48 -h 48 images/icon48.svg -o images/icon48.png
       inkscape -w 128 -h 128 images/icon128.svg -o images/icon128.png
-      ```- [ ] Update manifest.json to use PNG icons:
+      ```- [x] Update manifest.json to use PNG icons:
   - Replace SVG icon paths with new PNG paths
   - Verify icons display correctly in Chrome
 
@@ -62,7 +62,7 @@ The extension's core functionality is complete across all four phases:
   3. Move PRIVACY.md to docs/
   4. Copy the hosted URL for the store listing
 
-- [ ] Create user documentation explaining:
+- [x] Create user documentation explaining:
   - How to use the visualization
   - How to interpret the dashboard
   - How to use blocking controls
@@ -91,7 +91,7 @@ The extension's core functionality is complete across all four phases:
    - Pay one-time $5 registration fee
    - Complete developer verification
 
-2. [ ] Convert Icons (URGENT):
+2. [x] Convert Icons (URGENT):
    - Current location: `images/icon48.svg`, `images/icon128.svg`
    - Required output: 
      - `images/icon48.png` (48x48 pixels)
