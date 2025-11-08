@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Footprint Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="dashboard.css">
+    <script src="chart.min.js"></script>
+    <script src="blocking.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Digital Footprint Dashboard</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search domains...">
+            </div>
+            <nav class="tab-navigation">
+                <button class="tab-button active" data-tab="analytics">Analytics</button>
+                <button class="tab-button" data-tab="blocking">Blocking Controls</button>
+            </nav>
+        </header>
+
+        <main>
+            <div id="analytics-tab" class="tab-content active">
+                <div class="stats-grid">
+                    <!-- Top Trackers Section -->
+                    <section class="dashboard-card">
+                        <h2>Top 10 Most Common Trackers</h2>
+                        <div class="chart-container">
+                            <canvas id="topTrackersChart"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Privacy Footprint Timeline -->
+                    <section class="dashboard-card">
+                        <h2>Privacy Footprint Over Time</h2>
+                        <div class="chart-container">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Domain List Section -->
+                    <section class="dashboard-card full-width">
+                        <h2>All Tracked Domains</h2>
+                        <div class="domain-list" id="domainList">
+                            <!-- Domains will be populated here -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="blocking-tab" class="tab-content">
+                <div class="blocking-controls">
+                    <section class="dashboard-card">
+                        <h2>Blocked Trackers</h2>
+                        <div class="blocked-list" id="blockedList">
+                            <!-- Blocked domains will be populated here -->
+                        </div>
+                    </section>
+                    
+                    <section class="dashboard-card">
+                        <h2>Block New Domain</h2>
+                        <div class="block-form">
+                            <input type="text" id="blockDomainInput" placeholder="Enter domain to block...">
+                            <button id="blockDomainButton">Block Domain</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

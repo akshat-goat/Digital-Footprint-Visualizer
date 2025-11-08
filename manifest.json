@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Digital Footprint Visualizer",
+  "version": "1.0.0",
+  "description": "Visualize and understand your digital footprint in real-time",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "activeTab",
+    "declarativeNetRequest"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "options_page": "dashboard.html",
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_1",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
