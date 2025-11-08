@@ -150,19 +150,27 @@ async function loadDomainList() {
     const sortedDomains = Object.entries(data.domainHistory)
         .sort((a, b) => b[1].count - a[1].count);
 
-    // Create domain items
-    domainList.innerHTML = sortedDomains.map(([domain, stats]) => `
-        <div class="domain-item" data-domain="${domain}">
-            <div class="domain-info">
-                <span class="domain-name">${domain}</span>
-                <span class="domain-stats">
-                    Requests: ${stats.count} | 
-                    First seen: ${new Date(stats.firstSeen).toLocaleDateString()} |
-                    Last seen: ${new Date(stats.lastSeen).toLocaleDateString()}
-                </span>
+    // Create domain items with classification information
+    domainList.innerHTML = (await Promise.all(sortedDomains.map(async ([domain, stats]) => {
+        const classification = await window.trackerBlocker.getDomainClassification(domain);
+        const classificationInfo = classification ? 
+            `<span class="domain-classification">Classification: ${classification.classification}</span>` :
+            '<span class="domain-classification">Classification: Unknown</span>';
+
+        return `
+            <div class="domain-item" data-domain="${domain}">
+                <div class="domain-info">
+                    <span class="domain-name">${domain}</span>
+                    <span class="domain-stats">
+                        Requests: ${stats.count} | 
+                        First seen: ${new Date(stats.firstSeen).toLocaleDateString()} |
+                        Last seen: ${new Date(stats.lastSeen).toLocaleDateString()}
+                    </span>
+                    ${classificationInfo}
+                </div>
             </div>
-        </div>
-    `).join('');
+        `;
+    }))).join('');
 }
 
 // Set up search functionality

@@ -3,6 +3,7 @@ class TrackerBlocker {
     constructor() {
         this.ruleIdCounter = 1;
         this.loadBlockedDomains();
+        this.domainClassifications = {};
     }
 
     async loadBlockedDomains() {
@@ -17,6 +18,14 @@ class TrackerBlocker {
     async blockDomain(domain) {
         if (this.blockedDomains[domain]) {
             return; // Already blocked
+        }
+
+        // Get domain classification from the backend
+        try {
+            const classificationData = await classifyDomain(domain);
+            this.domainClassifications[domain] = classificationData.data;
+        } catch (error) {
+            console.error('Error getting domain classification:', error);
         }
 
         const rule = {
@@ -79,6 +88,19 @@ class TrackerBlocker {
 
     async getBlockedDomains() {
         return Object.keys(this.blockedDomains);
+    }
+
+    async getDomainClassification(domain) {
+        if (!this.domainClassifications[domain]) {
+            try {
+                const classificationData = await classifyDomain(domain);
+                this.domainClassifications[domain] = classificationData.data;
+            } catch (error) {
+                console.error('Error getting domain classification:', error);
+                return null;
+            }
+        }
+        return this.domainClassifications[domain];
     }
 }
 
